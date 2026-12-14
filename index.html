@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:;" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nota</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header id="titlebar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span class="brand-name">Nota</span>
+        <span id="collapsedPreview" class="collapsed-preview"></span>
+      </div>
+      <nav class="controls" aria-label="Controles de ventana">
+        <button id="pinBtn" class="ctl-btn is-active" type="button" title="Mantener siempre encima" aria-label="Mantener siempre encima">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 3h6l1 7 3 3H5l3-3 1-7z"/></svg>
+        </button>
+        <button id="collapseBtn" class="ctl-btn" type="button" title="Colapsar / Expandir" aria-label="Colapsar o expandir">
+          <svg id="collapseIconDown" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          <svg id="collapseIconUp" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><path d="m18 15-6-6-6 6"/></svg>
+        </button>
+        <button id="minimizeBtn" class="ctl-btn" type="button" title="Minimizar" aria-label="Minimizar">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>
+        </button>
+        <button id="maximizeBtn" class="ctl-btn" type="button" title="Maximizar / Restaurar" aria-label="Maximizar o restaurar">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="1"/></svg>
+        </button>
+        <button id="closeBtn" class="ctl-btn ctl-btn-close" type="button" title="Cerrar" aria-label="Cerrar">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </nav>
+    </header>
+
+    <main id="editorArea">
+      <textarea id="note" spellcheck="false" placeholder="Pega o escribe aquí tu nota…&#10;&#10;Ctrl+V pega solo texto plano.&#10;Tu nota se guarda automáticamente."></textarea>
+    </main>
+
+    <footer id="toolbar">
+      <button id="copyBtn" class="tool-btn" type="button" title="Copiar todo el texto">Copiar todo</button>
+      <button id="clearBtn" class="tool-btn tool-btn-danger" type="button" title="Limpiar la nota">Limpiar</button>
+      <span class="spacer"></span>
+      <label class="opacity-control" for="opacityRange" title="Opacidad de la ventana">
+        <span>Opacidad</span>
+        <input id="opacityRange" type="range" min="40" max="100" step="1" value="100" />
+        <span id="opacityValue" class="opacity-value">100%</span>
+      </label>
+    </footer>
+  </div>
+  <script src="renderer.js"></script>
+</body>
+</html>

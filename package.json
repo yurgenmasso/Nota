@@ -1,0 +1,58 @@
+{
+  "name": "nota",
+  "productName": "Nota",
+  "version": "1.0.0",
+  "description": "Ventana flotante siempre encima para notas rápidas en Windows. Ultraligera y sin distracciones.",
+  "main": "main.js",
+  "author": {
+    "name": "Yurgen Lopez",
+    "email": "yurgenmasso@gmail.com"
+  },
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win",
+    "generate-icon": "node scripts/generate-icon.js",
+    "check": "node --check main.js && node --check preload.js && node --check renderer.js"
+  },
+  "devDependencies": {
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.yurgenmasso.nota",
+    "productName": "Nota",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "styles.css",
+      "renderer.js",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Nota",
+      "artifactName": "${productName}-${version}-Setup.${ext}"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "yurgenmasso",
+        "repo": "Nota",
+        "releaseType": "release"
+      }
+    ]
+  }
+}
